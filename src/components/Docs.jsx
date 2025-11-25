@@ -10,7 +10,7 @@ gsap.registerPlugin(useGSAP);
 
 function Dock() {
   const dockRef = useRef(null);
-  const {openWindow,closeWindow,focusWindow,windows} = useWindowStore();
+  const {openWindow,closeWindow,windows} = useWindowStore();
 
 
   useGSAP(() => {
@@ -69,7 +69,7 @@ function Dock() {
   }, []);
 
   const toggleApp = (id, canOpen) => {
-   if(!canOpen) return;//that mean not exist 
+   if(!canOpen) return;//that mean we can not open it
 
    const window = windows[id]; 
 
