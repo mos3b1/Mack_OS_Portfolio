@@ -1,4 +1,4 @@
-import { Navbar,Welcom } from "#components";
+import { Navbar,Welcom,Docs } from "#components";
 
 
 
@@ -9,6 +9,7 @@ function App() {
   <main>
     <Navbar></Navbar>
     <Welcom ></Welcom>
+    <Docs></Docs>
   </main>
   )
 }
