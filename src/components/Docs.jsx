@@ -3,12 +3,15 @@ import { useGSAP } from "@gsap/react";
 import React, { useRef } from "react";
 import { Tooltip } from "react-tooltip";
 import gsap from "gsap";
+import useWindowStore from "#store/window";
 
 // Register GSAP plugin
 gsap.registerPlugin(useGSAP);
 
 function Dock() {
   const dockRef = useRef(null);
+  const {openWindow,closeWindow,focusWindow,windows} = useWindowStore();
+
 
   useGSAP(() => {
     const dock = dockRef.current;
@@ -66,10 +69,20 @@ function Dock() {
   }, []);
 
   const toggleApp = (id, canOpen) => {
-    if (canOpen) {
-      console.log(`Opening app: ${id}`);
-      // Add your app opening logic here
-    }
+   if(!canOpen) return;//that mean not exist 
+
+   const window = windows[id]; 
+
+   if(window.isOpen){
+    closeWindow(id);
+
+   }else{
+    openWindow(id);
+    
+
+   }
+
+   console.log(windows);
   };
 
   return (
