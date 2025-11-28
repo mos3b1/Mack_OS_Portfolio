@@ -1,7 +1,7 @@
 import useWindowStore from "#store/window";
 
 const WindowControls = ({ target }) => {
-  // ✅ Changed to PascalCase
+  
   const { closeWindow } = useWindowStore();
 
   const handleClose = () => {

@@ -30,4 +30,13 @@ export default defineConfig({
       ),
     },
   },
+  // Add these configurations for pdfjs
+  optimizeDeps: {
+    include: ['pdfjs-dist']
+  },
+  build: {
+    commonjsOptions: {
+      include: [/pdfjs-dist/, /node_modules/]
+    }
+  }
 })

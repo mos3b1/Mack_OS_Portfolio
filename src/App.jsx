@@ -1,23 +1,38 @@
-import { Navbar,Welcom,Docs } from "#components";
-import { Terminal } from "#windows";
+import { Navbar, Welcom, Docs } from "#components";
+import { Terminal, Safari, Resume, Finder,Text,Image, Contact } from "#windows"; 
 import gsap from "gsap";
-
+import React from "react";
+import useWindowStore from "#store/window";
 
 import Draggable from "gsap/Draggable";
 gsap.registerPlugin(Draggable);
 
-
-
-
 function App() {
+   const { windows } = useWindowStore();
+  
+  // Debug: log all window states
+  React.useEffect(() => {
+    console.log("🏠 App - All window states:", windows);
+  }, [windows]);
+
+
+  
   return (
-  <main>
-    <Navbar></Navbar>
-    <Welcom ></Welcom>
-    <Docs></Docs>
-    <Terminal></Terminal>
-  </main>
-  )
+    <main>
+      <Navbar />
+      <Welcom />
+      <Docs />
+      
+      <Terminal />
+      <Safari />
+      <Resume />
+      <Finder />
+      <Text/>
+      <Image/>
+      <Contact/>
+      
+    </main>
+  );
 }
 
 export default App;

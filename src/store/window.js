@@ -12,9 +12,10 @@ const useWindowStore = create(
 
     // Open a window and bring it to front
     openWindow: (windowKey, data = null) => set((state) => {
+      //windowkey like safari or photo
       const window = state.windows[windowKey];
-       // 'state' = CURRENT state before changes
-        //is state { windows: { finder: { isOpen: false, zIndex: 1000 } }, nextZIndex: 1001 }
+      // 'state' = CURRENT state before changes
+      //is state { windows: { finder: { isOpen: false, zIndex: 1000 } }, nextZIndex: 1001 }
       // 'set' = function to UPDATE the state
       
       // Update window properties using Immer (direct mutation)

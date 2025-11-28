@@ -11,8 +11,12 @@ const windowWrapper = (Component, windowKey) => {
     const { isOpen, zIndex } = windows[windowKey];
     const ref = React.useRef(null);
 
+
+    //this is triger isopen when change is automtic work
     useGSAP(() => {
       const el = ref.current;
+      
+
       if (!el || !isOpen) return;
 
       el.style.display = "block";
@@ -34,16 +38,34 @@ const windowWrapper = (Component, windowKey) => {
       );
     }, [isOpen]);
 
+
+    //this is for be the window dragable
     useGSAP(() => {
       const el = ref.current;
       if (!el) return;
 
-      const [instance] = Draggable.create(el, {
-        onPress: () => focusWindow(windowKey),
+     
+      
+      // FIX: Store the instance and properly initialize
+      const instance = Draggable.create(el, {
+        type: "x,y", // Explicitly set drag type
+        bounds: "body", // Keep within viewport
+        onPress: () => {
+          
+          focusWindow(windowKey);
+        },
+        onDragStart: () => {
+         
+        }
       });
 
-      return () => instance.kill();
-    }, []);
+      return () => {
+      
+        if (instance && instance[0]) {
+          instance[0].kill(); // Properly kill the instance
+        }
+      };
+    }, []); // Run once when component mounts
 
     useLayoutEffect(() => {
       const el = ref.current;
@@ -56,19 +78,16 @@ const windowWrapper = (Component, windowKey) => {
       <section
         id={windowKey}
         ref={ref}
-        style={{ zIndex }}
-        className="absolute"
-        onClick={() => focusWindow(windowKey)} // Focus when clicked
+        style={{zIndex: zIndex}}
+        className="absolute cursor-grab " // Added cursor-move for visual feedback
+        onClick={() => focusWindow(windowKey)} 
       >
-        <Component {...props} /> {/*here put terminal and ...etc */}
+        <Component {...props} /> 
       </section>
     );
   };
 
-  Wrapper.displayName = `WindowWrapper-${
-    Component.displayName || Component.name || "Component"
-  }`;
-
+  Wrapper.displayName = `WindowWrapper-${Component.displayName || Component.name || "Component"}`;
   return Wrapper;
 };
 
