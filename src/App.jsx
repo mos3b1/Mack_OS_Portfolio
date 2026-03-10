@@ -1,4 +1,4 @@
-import { Navbar, Welcom, Docs } from "#components";
+import { Navbar, Welcom, Docs,Home } from "#components";
 import { Terminal, Safari, Resume, Finder,Text,Image, Contact } from "#windows"; 
 import gsap from "gsap";
 import React from "react";
@@ -22,6 +22,7 @@ function App() {
       <Navbar />
       <Welcom />
       <Docs />
+      <Home/>
       
       <Terminal />
       <Safari />
